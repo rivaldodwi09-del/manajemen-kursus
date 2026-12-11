@@ -1,3 +1,11 @@
-{ "name": "manajemen-kursus", "version": "1.0.0", "description": "SIM Kursus dan Pelatihan",
+{
+  "name": "manajemen-kursus",
+  "version": "1.0.0",
+  "description": "SIM Kursus dan Pelatihan",
   "main": "src/server.js",
-  "scripts": { "start": "NODE_ENV=production node src/server.js", "dev": "NODE_ENV=development node src/server.js", "test": "NODE_ENV=testing node --test test/app.test.js" } }
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node --test test/app.test.js"
+  }
+}
