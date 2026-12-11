@@ -4,7 +4,7 @@ const waktu = j => ({ s: new Date(`${j.tanggal}T${j.mulai}`).getTime(), e: new D
 function bentrok(a, b) { const x = waktu(a), y = waktu(b); return x.s < y.e && y.s < x.e; }
 function validasi({ judul, tanggal, mulai, selesai }) {
   if (!judul || !tanggal || !mulai || !selesai) fail(400, 'Judul, tanggal, mulai, selesai wajib diisi');
-  if (waktu({ tanggal, mulai, selesai }).s >= waktu({ tanggal, mulai, selesai }).e) fail(400, 'Jam selesai harus lebih besar dari jam mulai');
+  if (waktu({ tanggal, mulai, selesai }).s >= waktu({ tanggal, mulai, selesai }).e) fail(400, 'Waktu selesai tidak boleh sama dengan atau sebelum waktu mulai');
 }
 function tambahJadwal(db, input) {
   validasi(input);
