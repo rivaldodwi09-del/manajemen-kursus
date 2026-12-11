@@ -1,0 +1,23 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manajemen Kursus</title>
+<style>body{font-family:system-ui;max-width:900px;margin:20px auto;padding:0 12px}fieldset{margin:12px 0}input,select,button{margin:3px;padding:6px}#msg{padding:8px;background:#eef}pre{background:#f4f4f4;padding:8px;overflow:auto}</style></head><body>
+<h1>Manajemen Kursus dan Pelatihan</h1><div id="msg">Siap.</div>
+<fieldset><legend>Peserta</legend><input id="n" placeholder="Nama"><input id="e" placeholder="Email"><button onclick="addP()">Tambah</button></fieldset>
+<fieldset><legend>Jadwal</legend><input id="jt" placeholder="Judul"><input id="jd" type="date"><input id="jm" type="time"><input id="js" type="time"><button onclick="addJ()">Tambah</button></fieldset>
+<fieldset><legend>Pendaftaran &amp; Absensi</legend><select id="sp"></select><select id="sj"></select>
+<button onclick="daftar()">Daftarkan</button><select id="st"><option>hadir</option><option>izin</option><option>sakit</option><option>alpa</option></select><button onclick="absen()">Catat Absensi</button></fieldset>
+<h3>Data</h3><pre id="out"></pre>
+<script>
+const $=i=>document.getElementById(i);
+async function api(m,u,b){const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b&&JSON.stringify(b)});const d=await r.json();
+ $('msg').textContent=r.ok?'Berhasil':'GAGAL: '+d.error;$('msg').style.background=r.ok?'#dfd':'#fdd';await load();return d}
+const addP=()=>api('POST','/api/peserta',{nama:$('n').value,email:$('e').value});
+const addJ=()=>api('POST','/api/jadwal',{judul:$('jt').value,tanggal:$('jd').value,mulai:$('jm').value,selesai:$('js').value});
+const daftar=()=>api('POST',`/api/jadwal/${$('sj').value}/daftar`,{pesertaId:+$('sp').value});
+const absen=()=>api('POST','/api/absensi',{jadwalId:+$('sj').value,pesertaId:+$('sp').value,status:$('st').value});
+async function load(){const[p,j,a]=await Promise.all(['peserta','jadwal','absensi'].map(x=>fetch('/api/'+x).then(r=>r.json())));
+ $('sp').innerHTML=p.map(x=>`<option value=${x.id}>${x.nama}</option>`).join('');
+ $('sj').innerHTML=j.map(x=>`<option value=${x.id}>${x.judul} ${x.tanggal} ${x.mulai}-${x.selesai}</option>`).join('');
+ $('out').textContent=JSON.stringify({peserta:p,jadwal:j,absensi:a},null,2)}
+load();
+</script></body></html>
